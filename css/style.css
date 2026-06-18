@@ -1,0 +1,222 @@
+/* Toute la page*/
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+/* Appliquer au corps de notre page (BODY)*/
+body{
+    background:#f4f7fb;
+    color:#333;
+    transition:0.3s;
+}
+.logo{
+    width:120px;
+    display:block;
+    margin:auto;
+    margin-top:15px;
+    margin-bottom:15px;
+}
+/*Appliquer à l'en-tête (HEADER)*/
+header{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+header h1{
+    margin-bottom:10px;
+    font-size:32px;
+}
+header p{
+    margin-bottom:15px;
+    font-size:16px;
+}
+/* Appliqué à tout les balises nav (NAVIGATION)*/
+nav{
+    margin-top:15px;
+    margin-bottom:15px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:10px;
+    font-weight:bold;
+    transition:0.3s;
+}
+/*La couleur que doit prendre les liens quand le curseur arrive dessus*/
+nav a:hover{
+    color:#6aabfa;
+}
+/* Bouton mode sombre*/
+.dark-btn{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:8px;
+    cursor:pointer;
+}
+.dark-btn:hover{
+    background:#1d4ed8;
+}
+/*CONTENEUR*/
+.container{
+    width:95%;
+    max-width:1100px;
+    margin:25px auto;
+}
+/* CARTES Récadrage*/
+.card{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+.card h2{
+    margin-bottom:15px;
+    color:#0f172a;
+}
+/* Les entrés (INPUTS)*/
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+}
+/* Les boutons */
+button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s;
+}
+/*Couleur du bouton quand le curseur arrive dessus*/
+button:hover{
+    background:#1d4ed8;
+}
+/* Les champs des resultats*/
+.result{
+    margin-top:15px;
+    background:#eff6ff;
+    padding:15px;
+    border-radius:8px;
+    line-height:1.8;
+    word-wrap:break-word;
+}
+/* L'historique*/
+#history p{
+    padding:8px;
+    margin-bottom:5px;
+    border-bottom:1px solid #ddd;
+}
+/*Les listes dans A propos*/
+ul{
+    margin-left:20px;
+    margin-top:10px;
+}
+ul li{
+    margin-bottom:8px;
+}
+/*Le pied de la page (FOOTER)*/
+footer{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:20px;
+}
+/* MODE SOMBRE*/
+.dark{
+    background:#0f172a;
+    color:white;
+}
+.dark .card{
+    background:#1e293b;
+    color:white;
+}
+.dark .card h2{
+    color:#60a5fa;
+}
+.dark .result{
+    background:#334155;
+    color:white;
+}
+.dark input{
+    background:#475569;
+    color:white;
+    border:1px solid #64748b;
+}
+.dark input::placeholder{
+    color:#cbd5e1;
+}
+.dark #history p{
+    border-bottom:1px solid #64748b;
+}
+.dark footer{
+    background:#020617;
+}
+/* =========================
+   TABLEAUX
+========================= 
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+table th,
+table td{
+    border:1px solid #ccc;
+    padding:10px;
+    text-align:center;
+}
+table th{
+    background:#2563eb;
+    color:white;
+}*/
+/* Partie responsive pour les tablettes*/
+@media(max-width:768px){
+    header h1{
+        font-size:26px;
+    }
+    nav a{
+        display:inline-block;
+        margin:5px;
+    }
+    .card{
+        padding:15px;
+    }
+    button{
+        width:100%;
+    }
+}
+/*Partie responsive pour les mobiles */
+@media(max-width:480px){
+    header h1{
+        font-size:22px;
+    }
+    header p{
+        font-size:14px;
+    }
+    .container{
+        width:98%;
+    }
+    input{
+        font-size:14px;
+    }
+    button{
+        font-size:14px;
+    }
+    .result{
+        font-size:14px;
+    }
+}
