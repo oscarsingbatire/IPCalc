@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPCalc Pro</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+</head>
+<body>
+    <header>
+        <img src="icons/icon-192.png" alt="Logo IPCalc" class="logo">
+        <h1>IPCalc Pro</h1>
+        <p>Calculateur Réseau IPv4</p>
+        <nav>
+            <a href="#classe">Classe IP</a>
+            <a href="#conversion">Conversion</a>
+            <a href="#reseau">Réseau</a>
+            <a href="#subnetting">Subnetting</a>
+            <a href="#historique">Historique</a>
+            <a href="#propos">A Propos</a>
+        </nav>
+        <button class="dark-btn", onclick="toggleDarkMode()">🌙 Mode sombre</button>
+    </header>
+    
+    <div class="container">
+
+        <!-- Classe IP -->
+        <div class="card" id="classe">
+            <h2>Détermination de la classe IP</h2>
+            <input type="text" id="classIpInput" placeholder="192.168.1.10" required>
+            <button onclick="detectClass()">Déterminer</button>
+            <div class="result" id="classResult">Résultat ici...</div>
+        </div>
+
+        <!-- Décimal vers Binaire -->
+        <div class="card" id="conversion">
+            <h2> Décimal → Binaire</h2>
+            <input type="number" id="decimalInput" placeholder="192" required>
+            <button onclick="convertBinary()">Convertir</button>
+            <div class="result" id="binaryResult">Résultat ici...</div>
+        </div>
+
+        <!-- Binaire vers Décimal -->
+        <div class="card">
+            <h2>Binaire → Décimal</h2>
+            <input type="text" id="binaryToDecimalInput" placeholder="11000000" required>
+            <button onclick="binaryToDecimal()">Convertir</button>
+            <div class="result" id="binaryToDecimalResult">Résultat ici...</div>
+        </div>
+
+        <!-- IP vers Binaire -->
+        <div class="card">
+            <h2>IP → Binaire</h2>
+            <input type="text" id="ipBinaryInput" placeholder="192.168.1.10" required>
+            <button onclick="convertIP()">Convertir</button>
+            <div class="result" id="result">Résultat ici...</div>
+        </div>
+
+        <!-- Binaire vers IP -->
+        <div class="card">
+            <h2>Binaire → IP</h2>
+            <input type="text" id="binaryIPInput" placeholder="11000000.10101000.00000001.00000001" required>
+            <button onclick="binaryToIP()">Convertir</button>
+            <div class="result" id="binaryIPResult">Résultat ici...</div>
+        </div>
+
+        <!-- Calcul Réseau -->
+        <div class="card" id="reseau">
+            <h2>Calcul Réseau</h2>
+            <input type="text" id="networkIP" placeholder="192.168.1.10" required>
+            <input type="number" id="cidr" placeholder="24" required>
+            <button onclick="calculateNetwork()">Calculer</button>
+            <div class="result" id="networkResult">Résultat ici...</div>
+        </div>
+
+        <!-- Subnetting -->
+        <div class="card" id="subnetting">
+            <h2>Calculateur de Sous-réseaux</h2>
+            <input type="text" id="subnetIP" placeholder="192.168.1.0" required>
+            <input type="number" id="subnetCIDR" placeholder="24" required>
+            <input type="number" id="subnetNumber" placeholder="Nombre de sous-réseaux">
+            <button onclick="calculateSubnet()">Calculer</button>
+            <div class="result" id="subnetResult">Résultat ici...</div>
+        </div>
+
+        <!-- Historique -->
+        <div class="card" id="historique">
+            <h2>Historique</h2>
+            <div id="history"></div><br>
+            <button onclick="clearHistory()">Effacer l'historique</button>
+        </div>
+
+        <!-- Export en PDF -->
+        <div class="card">
+            <h2>Exportation</h2>
+            <button onclick="window.print()">Exporter PDF</button>
+        </div>
+        <!-- A propos -->
+        <div class="card" id="propos">
+            <h2>À propos</h2>
+            <p>IPCalc Pro est une application d'analyse réseau IPv4 permettant :</p>
+            <ul>
+                <li>Détermination des classes IP</li>
+                <li>Conversion binaire / décimal</li>
+                <li>Calcul réseau</li>
+                <li>Subnetting</li>
+                <li>Historique local</li>
+                <li>Mode sombre</li>
+            </ul>
+        </div>
+    </div>
+    <footer>IPCalc Pro © TOPS1829 2026</footer>
+    <script src="js/script.js"></script>
+    <script>
+        if(location.protocol==="http" || location.protocol==="https"){
+            if("serviceWorker" in navigator){
+                navigator.serviceWorker.register("service-worker.js");
+            }
+        }
+    </script>
+</body>
+</html>
